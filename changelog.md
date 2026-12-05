@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.104.2
+
+- Fixed text selection using chained clicks and click-drag
+
 ## 3.104.1
 
 - Fixed a compatibility issue with ChatHeads
