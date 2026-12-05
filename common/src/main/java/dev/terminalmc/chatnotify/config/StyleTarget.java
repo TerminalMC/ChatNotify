@@ -115,7 +115,7 @@ public class StyleTarget {
         try {
             pattern = Pattern.compile(string);
         } catch (PatternSyntaxException e) {
-            ChatNotify.LOG.warn("Error processing regex: " + e);
+            ChatNotify.LOG.warn("Error processing regex", e);
             pattern = null;
         }
     }
@@ -127,7 +127,7 @@ public class StyleTarget {
             try {
                 groupIndexes.add(Integer.parseInt(str));
             } catch (NumberFormatException e) {
-                ChatNotify.LOG.warn("Error processing style target: " + e);
+                ChatNotify.LOG.warn("Error processing style target", e);
                 pattern = null;
             }
         }
