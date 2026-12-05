@@ -104,7 +104,7 @@ public abstract class DragReorderList extends OptionList {
         // Verify that entry is present in list
         int index = children().indexOf(entry);
         if (index == -1) {
-            ChatNotify.LOG.error("Cannot drag entry of type '{}'. Not present in list.");
+            ChatNotify.LOG.error("Cannot drag entry of type '{}'. Not present in list.", cls);
             return false;
         }
 
@@ -139,17 +139,21 @@ public abstract class DragReorderList extends OptionList {
                 Class<? extends Entry> trailerCls = children().get(index + 1).getClass();
                 if (!trailerCls.equals(Entry.Space.class) && !trailerCls.equals(trailerClass)) {
                     ChatNotify.LOG.error(
-                            "Cannot drag entry of type '{}' at index {}. "
-                                    + "hasTrailer is true but trailer is class '{}'. "
-                                    + "Allowed trailer types: '{}', '{}'.",
+                            "Cannot drag entry of type '{}' at index {}. hasTrailer is true but trailer is class '{}'. Allowed trailer types: '{}', '{}'.",
+                            cls,
+                            index,
+                            trailerCls,
                             Entry.Space.class,
                             trailerClass
                     );
                     return false;
                 }
             } else {
-                ChatNotify.LOG.error("Cannot drag entry of type '{}' at index {}. "
-                        + "hasTrailer is true but entry is the last list element.");
+                ChatNotify.LOG.error(
+                        "Cannot drag entry of type '{}' at index {}. hasTrailer is true but entry is the last list element.",
+                        cls,
+                        index
+                );
                 return false;
             }
         }
@@ -165,10 +169,7 @@ public abstract class DragReorderList extends OptionList {
                 }
             } else {
                 ChatNotify.LOG.error(
-                        "Cannot drag entry of type '{}' at index {}. "
-                                + "Encountered unexpected type '{}' at index {} breaking "
-                                + "contiguous sub-list from {} to {}. Allowed trailer types: "
-                                + "'{}', '{}'.",
+                        "Cannot drag entry of type '{}' at index {}. Encountered unexpected type '{}' at index {} breaking contiguous sub-list from {} to {}. Allowed trailer types: '{}', '{}'.",
                         cls,
                         children().indexOf(entry),
                         children().get(i).getClass(),
