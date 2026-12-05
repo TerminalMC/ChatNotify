@@ -119,7 +119,7 @@ public class Trigger implements StringSupplier {
         try {
             pattern = Pattern.compile(string);
         } catch (PatternSyntaxException e) {
-            ChatNotify.LOG.warn("ChatNotify: Error processing regex: " + e);
+            ChatNotify.LOG.warn("Error processing regex", e);
             pattern = null;
         }
     }
