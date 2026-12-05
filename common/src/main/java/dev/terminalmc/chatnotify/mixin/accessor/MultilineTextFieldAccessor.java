@@ -24,15 +24,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(MultilineTextField.class)
 public interface MultilineTextFieldAccessor {
 
-    @Accessor("cursor")
-    int chatnotify$getCursor();
-
-    @Accessor("cursor")
-    void chatnotify$setCursor(int cursor);
-
-    @Accessor("selectCursor")
-    void chatnotify$setSelectCursor(int selectCursor);
-
     @Mutable
     @Accessor("width")
     void chatnotify$setWidth(int width);

@@ -19,6 +19,7 @@ package dev.terminalmc.chatnotify.gui.widget;
 import dev.terminalmc.chatnotify.ChatNotify;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractContainerWidget;
 import net.minecraft.client.gui.components.AbstractScrollArea;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -28,10 +29,8 @@ import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -230,17 +229,12 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
     // Rendering
 
     @Override
-    protected void extractWidgetRenderState(
-            @NotNull GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float partialTick
-    ) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         renderListBackground(graphics);
-        renderChildren(graphics, mouseX, mouseY, partialTick);
+        renderChildren(graphics);
         renderScrollbar(graphics);
         renderSeparators(graphics);
-        updateHovered(mouseX, mouseY);
+        updateHovered(graphics.mouseX(), graphics.mouseY());
     }
 
     /**
@@ -248,7 +242,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
      */
     protected void renderListBackground(GuiGraphicsExtractor graphics) {
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 MENU_LIST_BACKGROUND,
                 getX(),
                 getY(),
@@ -266,12 +260,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
      * {@link HorizontalList#topScrollbar} and {@link HorizontalList#scrollAmount}, and renders
      * those that are visible.
      */
-    protected void renderChildren(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float partialTick
-    ) {
+    protected void renderChildren(GuiGraphicsExtractor graphics) {
         graphics.enableScissor(getX(), getY(), getRight(), getBottom());
         int x = getX() - (int) scrollAmount;
         int topOffset = topScrollbar ? SCROLLBAR_HEIGHT : 0;
@@ -287,7 +276,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
             child.setPosition(x, y);
             // Render
             if (child.getRight() > getX() && child.getX() < getRight()) {
-                child.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                child.extractRenderState(graphics);
             }
             // Move to next position
             x += child.getWidth() + space;
@@ -304,7 +293,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
 
             int scrollerWidth =
                     (int) ((float) (getWidth() * getWidth()) / (float) getMaxPosition());
-            scrollerWidth = Mth.clamp(scrollerWidth, SCROLLBAR_WIDTH, getWidth());
+            scrollerWidth = Math.clamp(scrollerWidth, SCROLLBAR_WIDTH, getWidth());
 
             int scrollerPos = Math.max(
                     getX(),
@@ -312,7 +301,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
             );
 
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     SCROLLER_BACKGROUND_SPRITE,
                     getX(),
                     y,
@@ -320,7 +309,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
                     SCROLLBAR_HEIGHT
             );
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     SCROLLER_SPRITE,
                     scrollerPos,
                     y,
@@ -342,7 +331,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
      */
     protected void renderSeparators(GuiGraphicsExtractor GuiGraphicsExtractor) {
         GuiGraphicsExtractor.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 LEFT_SEPARATOR,
                 getX() - 2,
                 getY() - 1,
@@ -354,7 +343,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
                 32
         );
         GuiGraphicsExtractor.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 RIGHT_SEPARATOR,
                 getRight(),
                 getY() - 1,
@@ -366,7 +355,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
                 32
         );
         GuiGraphicsExtractor.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 Screen.HEADER_SEPARATOR,
                 getX() - 1,
                 getY() - 2,
@@ -378,7 +367,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
                 2
         );
         GuiGraphicsExtractor.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 Screen.FOOTER_SEPARATOR,
                 getX() - 1,
                 getBottom(),
@@ -445,7 +434,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
             } else {
                 double maxScroll = Math.max(1, getMaxScroll());
                 int innerWidth = getWidth();
-                int scrollerWidth = Mth.clamp(
+                int scrollerWidth = Math.clamp(
                         (int) ((float) (innerWidth * innerWidth) / (float) getMaxPosition()),
                         SCROLLBAR_WIDTH,
                         innerWidth
@@ -499,7 +488,7 @@ public class HorizontalList<E extends AbstractWidget> extends AbstractContainerW
     }
 
     public void setClampedScrollAmount(double scroll) {
-        scrollAmount = Mth.clamp(scroll, 0.0F, getMaxScroll());
+        scrollAmount = Math.clamp(scroll, 0.0F, getMaxScroll());
     }
 
     public int getMaxScroll() {

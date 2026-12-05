@@ -19,8 +19,8 @@ package dev.terminalmc.chatnotify.mixin;
 import dev.terminalmc.chatnotify.util.ColoredRectangleRenderStateHorizontal;
 import dev.terminalmc.chatnotify.util.inject.IGuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fStack;
@@ -53,7 +53,7 @@ public abstract class GuiGraphicsExtractorMixin implements IGuiGraphicsExtractor
             int colorTo
     ) {
         guiRenderState.addGuiElement(new ColoredRectangleRenderStateHorizontal(
-                RenderPipelines.GUI,
+                GuiPipeline.DEFAULT,
                 TextureSetup.noTexture(),
                 new Matrix3x2f(pose),
                 x1,

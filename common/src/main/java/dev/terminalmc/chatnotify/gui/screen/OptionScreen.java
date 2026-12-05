@@ -302,7 +302,7 @@ public abstract class OptionScreen extends OptionsSubScreen {
     private void setChildrenVisible(boolean visible) {
         for (GuiEventListener listener : children()) {
             if (listener instanceof AbstractWidget widget) {
-                widget.visible = visible;
+                widget.setVisible(visible);
             }
         }
     }

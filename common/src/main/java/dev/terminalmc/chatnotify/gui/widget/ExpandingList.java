@@ -130,10 +130,7 @@ public class ExpandingList extends ContainerObjectSelectionList<ExpandingList.En
     @Override
     protected void extractItem(
             @NotNull GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta,
-            ExpandingList.Entry widget
+            ExpandingList.@NotNull Entry widget
     ) {
         if (highlightIndex != -1 && widget == getEntry(highlightIndex)) {
             graphics.fill(
@@ -144,7 +141,7 @@ public class ExpandingList extends ContainerObjectSelectionList<ExpandingList.En
                     HIGHLIGHT_COLOR
             );
         }
-        super.extractItem(graphics, mouseX, mouseY, delta, widget);
+        super.extractItem(graphics, widget);
     }
 
     @Override
@@ -187,15 +184,9 @@ public class ExpandingList extends ContainerObjectSelectionList<ExpandingList.En
         }
 
         @Override
-        public void extractContent(
-                @NotNull GuiGraphicsExtractor graphics,
-                int mouseX,
-                int mouseY,
-                boolean hovered,
-                float delta
-        ) {
+        public void extractContent(@NotNull GuiGraphicsExtractor graphics, boolean hovered) {
             widget.setY(getContentY());
-            widget.extractRenderState(graphics, mouseX, mouseY, delta);
+            widget.extractRenderState(graphics);
         }
     }
 }

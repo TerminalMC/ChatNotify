@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.105.0-beta.1
+
+- Updated to mc26.4-rc-1
+
 ## 3.104.2
 
 - Fixed text selection using chained clicks and click-drag

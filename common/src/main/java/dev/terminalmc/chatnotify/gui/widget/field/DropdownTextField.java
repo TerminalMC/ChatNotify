@@ -305,18 +305,13 @@ public class DropdownTextField extends OverlayWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(
-            @NotNull GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta
-    ) {
-        textField.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
-        cancelButton.extractRenderState(graphics, mouseX, mouseY, delta);
-        confirmButton.extractRenderState(graphics, mouseX, mouseY, delta);
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        textField.extractWidgetRenderState(graphics);
+        cancelButton.extractRenderState(graphics);
+        confirmButton.extractRenderState(graphics);
 
         if (textField.isFocused() && !dropdown.isEmpty()) {
-            dropdown.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+            dropdown.extractWidgetRenderState(graphics);
         }
     }
 

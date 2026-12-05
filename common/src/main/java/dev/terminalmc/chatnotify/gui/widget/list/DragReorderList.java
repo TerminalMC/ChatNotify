@@ -191,36 +191,19 @@ public abstract class DragReorderList extends OptionList {
     }
 
     @Override
-    public void extractWidgetRenderState(
-            @NotNull GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta
-    ) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
         if (dragSourceSlot != -1) {
             Entry entry = getEntry(dragSourceSlot);
             int entryY = entry.getY();
-            entry.setY(mouseY);
-            super.extractItem(
-                    graphics,
-                    mouseX,
-                    mouseY,
-                    delta,
-                    entry
-            );
+            entry.setY(graphics.mouseY());
+            super.extractItem(graphics, entry);
             entry.setY(entryY);
             if (hasTrailer) {
                 Entry trailer = getEntry(dragSourceSlot + 1);
                 int trailerY = trailer.getY();
-                trailer.setY(mouseY + entryHeight);
-                super.extractItem(
-                        graphics,
-                        mouseX,
-                        mouseY,
-                        delta,
-                        trailer
-                );
+                trailer.setY(graphics.mouseY() + entryHeight);
+                super.extractItem(graphics, trailer);
                 trailer.setY(trailerY);
             }
         }

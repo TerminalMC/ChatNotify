@@ -19,9 +19,9 @@ package dev.terminalmc.chatnotify.gui.toast;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -71,7 +71,7 @@ public class NotificationToast implements Toast {
         if (messageLines.size() <= 1) {
             // Message fits in a single line, render a single sprite
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     BACKGROUND_SPRITE,
                     0,
                     0,
@@ -144,7 +144,7 @@ public class NotificationToast implements Toast {
 
         // Left border
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 BACKGROUND_SPRITE,
                 WIDTH,
                 HEIGHT,
@@ -160,7 +160,7 @@ public class NotificationToast implements Toast {
         int offset = 64;
         for (int x = uWidth; x < width - uRemainder; x += offset) {
             graphics.blitSprite(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     BACKGROUND_SPRITE,
                     WIDTH,
                     HEIGHT,
@@ -175,7 +175,7 @@ public class NotificationToast implements Toast {
 
         // Right border
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 BACKGROUND_SPRITE,
                 WIDTH,
                 HEIGHT,

@@ -22,7 +22,6 @@
     "accessor.MultiLineEditBoxAccessor",
     "accessor.MultilineTextFieldAccessor",
     "accessor.ScreenAccessor",
-    "accessor.StringViewAccessor",
     "accessor.StyleAccessor",
     "accessor.TextColorAccessor",
     "compat.chatheads.PlayerChatMessageMixin"

@@ -466,12 +466,7 @@ public class HsvColorPicker extends OverlayWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(
-            @NotNull GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta
-    ) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
         drawColorPicker(graphics);
         graphics.text(
                 Minecraft.getInstance().font,
@@ -487,9 +482,9 @@ public class HsvColorPicker extends OverlayWidget {
                 oldCFieldTextY,
                 0xFFFFFFFF
         );
-        hexField.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
-        cancelButton.extractRenderState(graphics, mouseX, mouseY, delta);
-        confirmButton.extractRenderState(graphics, mouseX, mouseY, delta);
+        hexField.extractWidgetRenderState(graphics);
+        cancelButton.extractRenderState(graphics);
+        confirmButton.extractRenderState(graphics);
     }
 
     private void drawColorPicker(@NotNull GuiGraphicsExtractor graphics) {
