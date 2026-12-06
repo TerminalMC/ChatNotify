@@ -18,7 +18,6 @@ package dev.terminalmc.chatnotify.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.terminalmc.chatnotify.ChatNotify;
 import dev.terminalmc.chatnotify.gui.screen.RootScreen;
@@ -26,6 +25,7 @@ import dev.terminalmc.chatnotify.util.Unicode;
 import dev.terminalmc.chatnotify.util.text.DebugParseUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 
 import java.io.IOException;
@@ -77,7 +77,7 @@ public class Commands {
                 })
                 .then(literal("debug")
                         .then(literal("format")
-                                        .then(argument("pattern", StringArgumentType.greedyString())
+                                        .then(argument("pattern", StringArgument.greedyString())
                                                 .suggests(((ctx, builder) -> {
                                                     String[] split = ctx.getInput().split("format ");
                                                     String input = split.length < 2 ? "" : split[1];
@@ -86,7 +86,7 @@ public class Commands {
                                                     return builder.buildFuture();
                                                 }))
                                                 .executes(ctx -> {
-                                                    String pattern = StringArgumentType.getString(
+                                                    String pattern = StringArgument.getString(
                                                             ctx, "pattern"
                                                     );
                                                     Component text = Component.literal(pattern.replaceAll(
@@ -102,10 +102,10 @@ public class Commands {
                         )
                         .then(literal("parse")
                                 .then(literal("string")
-                                        .then(argument("string", StringArgumentType.greedyString())
+                                        .then(argument("string", StringArgument.greedyString())
                                                 .executes(ctx -> {
                                                     String string =
-                                                            StringArgumentType.getString(
+                                                            StringArgument.getString(
                                                                     ctx,
                                                                     "string"
                                                             );
@@ -119,9 +119,9 @@ public class Commands {
                                         )
                                 )
                                 .then(literal("file")
-                                        .then(argument("path", StringArgumentType.greedyString())
+                                        .then(argument("path", StringArgument.greedyString())
                                                 .executes(ctx -> {
-                                                    String path = StringArgumentType.getString(
+                                                    String path = StringArgument.getString(
                                                             ctx,
                                                             "path"
                                                     );
