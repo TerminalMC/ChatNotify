@@ -19,6 +19,9 @@ package dev.terminalmc.chatnotify.command;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import dev.terminalmc.chatnotify.ChatNotify;
 import dev.terminalmc.chatnotify.gui.screen.RootScreen;
 import dev.terminalmc.chatnotify.util.Unicode;
@@ -26,12 +29,16 @@ import dev.terminalmc.chatnotify.util.text.DebugParseUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SerializableCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -78,13 +85,24 @@ public class Commands {
                 .then(literal("debug")
                         .then(literal("format")
                                         .then(argument("pattern", StringArgument.greedyString())
-                                                .suggests(((ctx, builder) -> {
-                                                    String[] split = ctx.getInput().split("format ");
-                                                    String input = split.length < 2 ? "" : split[1];
-                                                    String pre = input.endsWith("$") ? input : input + "$";
-                                                    FORMAT_CODES.forEach((s) -> builder.suggest(pre + s));
-                                                    return builder.buildFuture();
-                                                }))
+                                                .suggests(new SerializableCustomSuggestion() {
+                                                    @Override
+                                                    public @NotNull CompletableFuture<Suggestions> generate(
+                                                            @NotNull CommandContext<? extends SuggestionContext> ctx,
+                                                            @NotNull SuggestionsBuilder builder
+                                                    ) {
+                                                        String[] split = ctx.getInput().split("format ");
+                                                        String input = split.length < 2 ? "" : split[1];
+                                                        String pre = input.endsWith("$") ? input : input + "$";
+                                                        FORMAT_CODES.forEach((s) -> builder.suggest(pre + s));
+                                                        return builder.buildFuture();
+                                                    }
+
+                                                    @Override
+                                                    public @NotNull Type<? extends SerializableCustomSuggestion> type() {
+                                                        return SerializableCustomSuggestion.singletonType(this);
+                                                    }
+                                                }.toBrigadier())
                                                 .executes(ctx -> {
                                                     String pattern = StringArgument.getString(
                                                             ctx, "pattern"
