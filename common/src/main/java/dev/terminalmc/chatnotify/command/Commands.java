@@ -19,6 +19,7 @@ package dev.terminalmc.chatnotify.command;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import dev.terminalmc.chatnotify.ChatNotify;
 import dev.terminalmc.chatnotify.gui.screen.RootScreen;
 import dev.terminalmc.chatnotify.util.Unicode;
@@ -32,9 +33,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-
-import static net.minecraft.commands.Commands.argument;
-import static net.minecraft.commands.Commands.literal;
 
 public class Commands {
 
@@ -69,15 +67,14 @@ public class Commands {
 
     public static <S> void register(CommandDispatcher<S> dispatcher, CommandBuildContext buildCtx) {
         Minecraft mc = Minecraft.getInstance();
-        //noinspection unchecked
-        dispatcher.register((LiteralArgumentBuilder<S>) literal(ChatNotify.MOD_ID)
+        dispatcher.register(LiteralArgumentBuilder.<S>literal(ChatNotify.MOD_ID)
                 .executes((ctx) -> {
                     mc.schedule(() -> mc.gui.setScreen(new RootScreen(mc.gui.screen())));
                     return Command.SINGLE_SUCCESS;
                 })
-                .then(literal("debug")
-                        .then(literal("format")
-                                        .then(argument("pattern", StringArgument.greedyString())
+                .then(LiteralArgumentBuilder.<S>literal("debug")
+                        .then(LiteralArgumentBuilder.<S>literal("format")
+                                        .then(RequiredArgumentBuilder.<S, String>argument("pattern", StringArgument.greedyString())
                                                 .suggests(((ctx, builder) -> {
                                                     String[] split = ctx.getInput().split("format ");
                                                     String input = split.length < 2 ? "" : split[1];
@@ -100,9 +97,9 @@ public class Commands {
                                 })
                         )
                         )
-                        .then(literal("parse")
-                                .then(literal("string")
-                                        .then(argument("string", StringArgument.greedyString())
+                        .then(LiteralArgumentBuilder.<S>literal("parse")
+                                .then(LiteralArgumentBuilder.<S>literal("string")
+                                        .then(RequiredArgumentBuilder.<S, String>argument("string", StringArgument.greedyString())
                                                 .executes(ctx -> {
                                                     String string =
                                                             StringArgument.getString(
@@ -118,8 +115,8 @@ public class Commands {
                                                 })
                                         )
                                 )
-                                .then(literal("file")
-                                        .then(argument("path", StringArgument.greedyString())
+                                .then(LiteralArgumentBuilder.<S>literal("file")
+                                        .then(RequiredArgumentBuilder.<S, String>argument("path", StringArgument.greedyString())
                                                 .executes(ctx -> {
                                                     String path = StringArgument.getString(
                                                             ctx,
