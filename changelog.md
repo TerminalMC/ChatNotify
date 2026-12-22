@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.104.3
+
+- Fixed a network crash when using status bar notification messages
+
 ## 3.104.2
 
 - Fixed text selection using chained clicks and click-drag
