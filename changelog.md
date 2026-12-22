@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.106.1
+
+- Fixed a network crash when using status bar notification messages
+
 ## 3.106.0
 
 - Updated to mc26.4.1
