@@ -581,7 +581,7 @@ public class MessageUtil {
                     : convertMsg(notif.statusBarMsg, matcher, msg);
             Gui gui = Minecraft.getInstance().gui;
             gui.hud.setOverlayMessage(displayMsg, false);
-            ((HudAccessor) gui).chatnotify$setOverlayMessageTime(notif.statusBarStay);
+            ((HudAccessor) gui.hud).chatnotify$setOverlayMessageTime(notif.statusBarStay);
         }
     }
 
