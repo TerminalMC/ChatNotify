@@ -242,9 +242,12 @@ public class StyleUtil {
             if (debug)
                 ChatNotify.LOG.warn("PlainTextContents");
             String str = contents.text();
-            if (index + str.length() > start && index < end) {
-                // Target substring overlaps with current substring, so restyle
-                // by splitting into 3 components; before, target, and after
+            if (index >= start && index + str.length() <= end) {
+                // Current substring is completely contained in target substring
+                msg.withStyle(style.getStyle());
+            } else if (index + str.length() > start && index < end) {
+                // Target substring partially overlaps current substring, so restyle
+                // by splitting into (up to) 3 components; before, target, and after
                 Style oldStyle = msg.getStyle();
                 msg = Component.empty().withStyle(oldStyle);
 
