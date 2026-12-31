@@ -580,6 +580,7 @@ public class MessageUtil {
                     ? msg
                     : convertMsg(notif.statusBarMsg, matcher, msg);
             Gui gui = Minecraft.getInstance().gui;
+            ChatNotify.ignoreNextHudActionbarMessage = true;
             gui.hud.setOverlayMessage(displayMsg, false);
             ((HudAccessor) gui.hud).chatnotify$setOverlayMessageTime(notif.statusBarStay);
         }
@@ -603,15 +604,21 @@ public class MessageUtil {
                     ? msg
                     : convertMsg(notif.subtitleMsg, matcher, msg);
 
-            Minecraft.getInstance().gui.hud.setTimes(
+            Minecraft mc = Minecraft.getInstance();
+            mc.gui.hud.clearTitles();
+            mc.gui.hud.setTimes(
                     notif.titleFadeIn,
                     notif.titleStay,
                     notif.titleFadeOut
             );
-            Minecraft.getInstance().gui.hud.setTitle(displayMsg);
 
-            if (notif.subtitleMsgEnabled)
-                Minecraft.getInstance().gui.hud.setSubtitle(subDisplayMsg);
+            ChatNotify.ignoreNextHudTitleMessage = true;
+            mc.gui.hud.setTitle(displayMsg);
+
+            if (notif.subtitleMsgEnabled) {
+                ChatNotify.ignoreNextHudSubtitleMessage = true;
+                mc.gui.hud.setSubtitle(subDisplayMsg);
+            }
         }
     }
 

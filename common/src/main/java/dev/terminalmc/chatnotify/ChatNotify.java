@@ -46,6 +46,11 @@ public class ChatNotify {
     public static final Logger LOG = Logging.getLogger(MOD_ID);
     public static boolean hasResetConfig = false;
 
+    // Self-triggering guards
+    public static boolean ignoreNextHudActionbarMessage = false;
+    public static boolean ignoreNextHudTitleMessage = false;
+    public static boolean ignoreNextHudSubtitleMessage = false;
+
     /**
      * Stores messages recently sent by the client, for comparison with incoming messages to
      * determine sender identity.
