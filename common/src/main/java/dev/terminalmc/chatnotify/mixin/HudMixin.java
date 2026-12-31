@@ -18,6 +18,7 @@ package dev.terminalmc.chatnotify.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import dev.terminalmc.chatnotify.ChatNotify;
 import dev.terminalmc.chatnotify.config.Config;
 import dev.terminalmc.chatnotify.config.Config.CommonDetectionMode;
 import dev.terminalmc.chatnotify.util.text.MessageUtil;
@@ -43,13 +44,17 @@ public abstract class HudMixin {
             boolean animateColor,
             Operation<Void> original
     ) {
-        if (Config.get().actionBarDetectionMode.equals(CommonDetectionMode.HUD)) {
-            message = MessageUtil.processMessage(message);
-            if (message != null)
-                original.call(message, animateColor);
-        } else {
-            original.call(message, animateColor);
+        if (!ChatNotify.ignoreNextHudActionbarMessage) {
+            if (Config.get().actionBarDetectionMode.equals(CommonDetectionMode.HUD)) {
+                message = MessageUtil.processMessage(message);
+                if (message != null)
+                    original.call(message, animateColor);
+                return;
+            }
         }
+
+        ChatNotify.ignoreNextHudActionbarMessage = false;
+        original.call(message, animateColor);
     }
 
     /**
@@ -59,13 +64,17 @@ public abstract class HudMixin {
      */
     @WrapMethod(method = "setTitle")
     private void wrapSetTitle(Component message, Operation<Void> original) {
-        if (Config.get().titleDetectionMode.equals(CommonDetectionMode.HUD)) {
-            message = MessageUtil.processMessage(message);
-            if (message != null)
-                original.call(message);
-        } else {
-            original.call(message);
+        if (!ChatNotify.ignoreNextHudTitleMessage) {
+            if (Config.get().titleDetectionMode.equals(CommonDetectionMode.HUD)) {
+                message = MessageUtil.processMessage(message);
+                if (message != null)
+                    original.call(message);
+                return;
+            }
         }
+
+        ChatNotify.ignoreNextHudTitleMessage = false;
+        original.call(message);
     }
 
     /**
@@ -75,12 +84,16 @@ public abstract class HudMixin {
      */
     @WrapMethod(method = "setSubtitle")
     private void wrapSetSubtitle(Component message, Operation<Void> original) {
-        if (Config.get().subtitleDetectionMode.equals(CommonDetectionMode.HUD)) {
-            message = MessageUtil.processMessage(message);
-            if (message != null)
-                original.call(message);
-        } else {
-            original.call(message);
+        if (!ChatNotify.ignoreNextHudSubtitleMessage) {
+            if (Config.get().subtitleDetectionMode.equals(CommonDetectionMode.HUD)) {
+                message = MessageUtil.processMessage(message);
+                if (message != null)
+                    original.call(message);
+                return;
+            }
         }
+
+        ChatNotify.ignoreNextHudSubtitleMessage = false;
+        original.call(message);
     }
 }

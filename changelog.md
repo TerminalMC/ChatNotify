@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.104.4
+
+- Fixed a crash when triggering a notification with HUD detection for a default title or actionbar
+  message
+
 ## 3.104.3
 
 - Fixed a network crash when using status bar notification messages
