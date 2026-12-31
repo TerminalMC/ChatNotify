@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.102.9
+
+- Fixed a crash when triggering a notification with HUD detection for a default title or actionbar
+  message
+
 ## 3.102.8
 
 - Fixed text selection using chained clicks and click-drag
